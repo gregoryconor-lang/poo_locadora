@@ -271,6 +271,8 @@ public class TelaFilme extends javax.swing.JInternalFrame {
             txtTitulo.setText(meuFilme.getTitulo());
             txtDuracao.setText(String.valueOf(meuFilme.getDuracao()));
             txtSinopse.setText(meuFilme.getSinopse());
+            // Para pre selecionar o Genero
+            cmbGenero.setSelectedItem(meuFilme.getGenero());
             
             btnSalvar.setEnabled(false);
             btnEditar.setEnabled(true);
@@ -282,6 +284,8 @@ public class TelaFilme extends javax.swing.JInternalFrame {
         meuFilme.setTitulo(txtTitulo.getText());
         meuFilme.setDuracao(Integer.parseInt(txtDuracao.getText()));
         meuFilme.setSinopse(txtSinopse.getText());
+        // Definir o Gênero (associação)
+        meuFilme.setGenero((Genero) cmbGenero.getSelectedItem());
         
         FilmeDAO dao = new FilmeDAO();
         dao.update(meuFilme);

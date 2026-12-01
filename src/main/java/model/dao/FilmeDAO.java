@@ -99,6 +99,11 @@ public class FilmeDAO {
                 f.setDuracao(rs.getInt("duracao"));
                 f.setSinopse(rs.getString("sinopse"));
                 
+                // Definir o atributo da associação (fk)
+                GeneroDAO daoGenero = new GeneroDAO();
+                Genero g = daoGenero.read(rs.getInt("id_genero"));
+                f.setGenero(g);
+                
                 return f;
             }
         }
@@ -118,13 +123,14 @@ public class FilmeDAO {
         
         try {
             String query = "UPDATE filme "
-                    + "SET titulo = ?, sinopse = ?, duracao = ? "
+                    + "SET titulo = ?, sinopse = ?, duracao = ?, id_genero = ? "
                     + "WHERE id_filme = ?";
             stmt = con.prepareStatement(query);
             stmt.setString(1, f.getTitulo());
             stmt.setString(2, f.getSinopse());
             stmt.setInt(3, f.getDuracao());
-            stmt.setInt(4, f.getId());
+            stmt.setInt(4, f.getGenero().getId());
+            stmt.setInt(5, f.getId());
             
             stmt.executeUpdate();
             
